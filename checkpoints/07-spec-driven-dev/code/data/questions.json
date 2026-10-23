@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ts-01",
+    "round": "arrays",
+    "prompt": "Two Sum: given an array of integers and a target, return the indices of the two numbers that add up to the target. Talk through the brute force, then optimise it, and state the time and space complexity."
+  },
+  {
+    "id": "ar-01",
+    "round": "arrays",
+    "prompt": "Find the maximum value in an array of integers, and state the time complexity."
+  },
+  {
+    "id": "st-01",
+    "round": "strings",
+    "prompt": "Valid Palindrome: return whether a string reads the same forwards and backwards, ignoring case and non-alphanumeric characters."
+  },
+  {
+    "id": "st-02",
+    "round": "strings",
+    "prompt": "Reverse a string in place. What are the time and space complexity?"
+  },
+  {
+    "id": "mt-01",
+    "round": "math",
+    "prompt": "FizzBuzz: print 1..n, but 'Fizz' for multiples of 3, 'Buzz' for multiples of 5, and 'FizzBuzz' for both."
+  },
+  {
+    "id": "mt-02",
+    "round": "math",
+    "prompt": "Return the nth Fibonacci number. Start with the naive recursion, then optimise to O(n) time and O(1) space."
+  },
+  {
+    "id": "sd-01",
+    "round": "system-design",
+    "prompt": "Design a simple URL shortener (like bit.ly). Cover the requirements, the data model, and how you'd scale reads. Keep it high-level."
+  }
+]

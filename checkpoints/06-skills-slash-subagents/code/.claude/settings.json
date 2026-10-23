@@ -1,0 +1,21 @@
+{
+  "_comment": "Module 4 (Hooks) - deterministic guardrails that ALWAYS run. Committed so the whole team gets them.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Bash",
+        "hooks": [
+          { "type": "command", "command": "python .claude/hooks/block_env.py" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          { "type": "command", "command": "python .claude/hooks/checks.py" }
+        ]
+      }
+    ]
+  }
+}
