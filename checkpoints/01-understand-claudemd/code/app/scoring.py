@@ -5,9 +5,9 @@
 In this START state, POST /score is not wired to any of it yet (see app/main.py).
 During Module 3 you will, with Claude Code:
   * build    -> implement score_with_openai() and wire /score to score_answer()
-  * test     -> write tests pinning  total == sum(category scores)
-  * debug    -> those tests reveal the BUG in compute_total()      (marked below)
-  * refactor -> clean up the messy format_scorecard()              (marked below)
+  * test     -> write tests for the scoring rules
+  * debug    -> follow what those tests show
+  * refactor -> tidy the code while the tests stay green
 """
 from __future__ import annotations
 
@@ -40,28 +40,15 @@ def score_mock(answer: str) -> list[CategoryScore]:
 
 
 def compute_total(categories: list[CategoryScore]) -> int:
-    """Sum the per-category scores into a single total.
-
-    *** SEEDED BUG — Module 3 (debug) ***
-    This iterates over `categories[1:]`, so it silently DROPS the first category
-    and every total comes out too low. It is left here on purpose: the tests you
-    write should catch it, and you'll fix it with Claude Code by ranking
-    hypotheses BEFORE changing any code.
-    """
+    """Sum the per-category scores into a single total."""
     total = 0
-    for category in categories[1:]:  # BUG: should be `for category in categories`
+    for category in categories[1:]:
         total += category.score
     return total
 
 
 def format_scorecard(categories: list[CategoryScore]) -> ScoreResponse:
-    """Assemble the final ScoreResponse from the category scores.
-
-    *** UGLY FUNCTION — Module 3 (refactor) ***
-    Deeply nested, repeats itself, and hides magic numbers/strings. It works,
-    but you'll refactor it into something small and flat with Claude Code while
-    keeping the tests green the whole way.
-    """
+    """Assemble the final ScoreResponse from the category scores."""
     total = compute_total(categories)
     maximum = 0
     for c in categories:

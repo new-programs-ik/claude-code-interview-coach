@@ -1,9 +1,4 @@
-"""Scoring tests — written in Module 3.
-
-The first test is the important one: against the START state's buggy
-compute_total() it FAILS (the first category is dropped), which is exactly how
-you discover the bug. Against the fixed version it passes.
-"""
+"""Scoring tests — written in Module 3."""
 from __future__ import annotations
 
 from fastapi.testclient import TestClient

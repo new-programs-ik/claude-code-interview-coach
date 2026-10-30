@@ -2,7 +2,7 @@
 
 What changed from the start state:
   * score_with_openai() -> implemented against the OpenAI API
-  * compute_total()     -> iterates ALL categories (the seeded bug is fixed)
+  * compute_total()     -> sums the category scores
   * format_scorecard()  -> refactored from a nested if/else pyramid into a
                            small, flat function driven by a lookup table
 """
